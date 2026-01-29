@@ -16,6 +16,12 @@
       android:theme="@style/AppTheme"
       android:usesCleartextTraffic="${usesCleartextTraffic}"
       android:supportsRtl="true">
+      
+      <!-- Google Maps API Key (optional for default provider, but recommended) -->
+      <meta-data
+        android:name="com.google.android.geo.API_KEY"
+        android:value="AIzaSyDummy_Key_Replace_With_Your_Key_If_Needed"/>
+      
       <activity
         android:name=".MainActivity"
         android:label="@string/app_name"

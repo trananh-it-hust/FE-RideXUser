@@ -17,6 +17,7 @@ import {
   ServiceTypeSelector,
   SearchBar,
   RecenterButton,
+  MapViewComponent,
 } from '../../components/ride';
 import LocationService from '../../services/location.service';
 import type {ServiceType, Location} from '../../types/ride';
@@ -218,17 +219,13 @@ const HomeMapScreen: React.FC<Props> = ({navigation}) => {
     <SafeAreaView style={styles.container}>
       <StatusBar barStyle="dark-content" backgroundColor={COLORS.white} />
 
-      {/* Map placeholder - In production, use react-native-maps here */}
-      <View style={styles.mapPlaceholder}>
-        <Text style={styles.mapPlaceholderText}>
-          🗺️ Map View
-        </Text>
-        <Text style={styles.mapInfoText}>
-          Vị trí hiện tại:{'\n'}
-          Lat: {currentLocation?.latitude.toFixed(4) || HANOI_CENTER.latitude}{'\n'}
-          Lng: {currentLocation?.longitude.toFixed(4) || HANOI_CENTER.longitude}
-        </Text>
-      </View>
+      {/* Map View with current location */}
+      <MapViewComponent
+        currentLocation={currentLocation}
+        showUserLocation={true}
+        followUserLocation={isTracking}
+        onMapReady={() => console.log('[HomeMapScreen] Map ready')}
+      />
 
       {/* Search Bar */}
       <View style={styles.searchContainer}>
@@ -267,22 +264,6 @@ const styles = StyleSheet.create({
     marginTop: DIMENSIONS.spacing.md,
     fontSize: 16,
     color: COLORS.textSecondary,
-  },
-  mapPlaceholder: {
-    flex: 1,
-    backgroundColor: '#E8F5E9',
-    justifyContent: 'center',
-    alignItems: 'center',
-  },
-  mapPlaceholderText: {
-    fontSize: 48,
-    marginBottom: DIMENSIONS.spacing.md,
-  },
-  mapInfoText: {
-    fontSize: 14,
-    color: COLORS.textSecondary,
-    textAlign: 'center',
-    lineHeight: 20,
   },
   searchContainer: {
     position: 'absolute',
